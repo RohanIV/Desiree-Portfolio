@@ -217,12 +217,18 @@ body.menu-open {
   opacity: 0.15;
   pointer-events: auto;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: opacity 0.3s;
 }
 
 .sunflower:hover,
 .sunflower:focus-visible {
   opacity: 0.4;
+}
+
+.sunflower:focus,
+.sunflower:focus-visible {
+  outline: none;
 }
 
 .sunflower-spin {
