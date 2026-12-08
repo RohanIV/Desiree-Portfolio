@@ -1,0 +1,17 @@
+:root {
+  --background: #f6f0e4;
+  --foreground: #3a2418;
+  --paper: #fbf7f0;
+  --yellow: #e2b340;
+  --yellow-deep: #8a6412;
+  --brown-soft: #6e4e38;
+  --line: #d9cbb4;
+  --accent: #f6e3a4;
+  --muted: #ebe2d1;
+  --ring: #8a6412;
+  --font-sans: "Outfit", "Segoe UI", sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
+  --header-height: 4rem;
+  --page-width: 72rem;
+  --space: 0.25rem;
+}
