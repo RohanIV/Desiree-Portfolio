@@ -14,15 +14,85 @@ navToggle.addEventListener("click", () => {
   setMenuOpen(navToggle.getAttribute("aria-expanded") !== "true");
 });
 
-siteNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenuOpen(false));
+const sections = ["about", "experience", "education", "skills", "contact"];
+
+function sectionFromPath(pathname) {
+  const name = pathname.replace(/^\/|\/$/g, "");
+  return sections.includes(name) ? name : "";
+}
+
+function scrollToSection(id) {
+  if (!id) {
+    window.scrollTo({ top: 0 });
+    return;
+  }
+
+  document.getElementById(id)?.scrollIntoView();
+}
+
+function rememberPath(path) {
+  if (location.protocol === "file:") return;
+  if (`${location.pathname}${location.hash}` === path) return;
+  history.pushState({ section: path }, "", path);
+}
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
+
+  const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin) return;
+
+  const roleId = url.hash.startsWith("#role-") ? url.hash.slice(1) : "";
+  const sectionId = sectionFromPath(url.pathname);
+  const isHome = url.pathname === "/" && !url.hash;
+
+  if (!roleId && !sectionId && !isHome) return;
+
+  event.preventDefault();
+  setMenuOpen(false);
+
+  if (roleId) {
+    scrollToSection(roleId);
+    return;
+  }
+
+  rememberPath(sectionId ? `/${sectionId}` : "/");
+  scrollToSection(sectionId);
 });
 
-document.querySelector(".brand").addEventListener("click", () => {
-  if (navToggle.getAttribute("aria-expanded") === "true") {
-    setMenuOpen(false);
-  }
+window.addEventListener("popstate", () => {
+  scrollToSection(sectionFromPath(location.pathname));
 });
+
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function openCurrentLocation() {
+  const hashId = location.hash.replace("#", "");
+
+  if (sections.includes(hashId)) {
+    if (location.protocol !== "file:") {
+      history.replaceState({ section: `/${hashId}` }, "", `/${hashId}`);
+    }
+    scrollToSection(hashId);
+    return;
+  }
+
+  if (hashId.startsWith("role-")) {
+    if (location.protocol !== "file:") {
+      history.replaceState(null, "", location.pathname);
+    }
+    scrollToSection(hashId);
+    return;
+  }
+
+  const currentSection = sectionFromPath(location.pathname);
+  if (currentSection) scrollToSection(currentSection);
+}
+
+window.addEventListener("load", openCurrentLocation);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
