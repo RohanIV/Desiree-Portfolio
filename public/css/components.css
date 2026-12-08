@@ -369,6 +369,11 @@ body.timeline-open {
   transition: background-color 0.3s ease;
 }
 
+.timeline-fab.is-open {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .timeline-fab-mark {
   display: grid;
   gap: 0.2rem;
