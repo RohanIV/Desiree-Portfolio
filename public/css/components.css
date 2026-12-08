@@ -609,15 +609,42 @@ body.menu-open .timeline-fab {
 .contact-list a {
   display: flex;
   align-items: center;
+  gap: 0.75rem;
   min-height: 2.75rem;
   font-size: 1.125rem;
 }
 
+.contact-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: var(--yellow);
+}
+
 .contact-list a {
-  text-decoration: underline;
-  text-decoration-color: var(--yellow);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-decoration: none;
+}
+
+.contact-list a span {
+  position: relative;
+}
+
+.contact-list a span::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.15rem;
+  left: 0;
+  height: 2px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.4s ease;
+}
+
+.contact-list a:hover span::after,
+.contact-list a:focus-visible span::after {
+  transform: scaleX(1);
 }
 
 @media (max-width: 23.75rem) {
@@ -778,6 +805,7 @@ body.menu-open .timeline-fab {
   .site-nav a,
   .site-nav a::after,
   .timeline-title::after,
+  .contact-list a span::after,
   .timeline-panel,
   .timeline-fab {
     transition: none;
