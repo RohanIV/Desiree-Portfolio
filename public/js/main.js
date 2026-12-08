@@ -36,6 +36,44 @@ function rememberPath(path) {
   history.pushState({ section: path }, "", path);
 }
 
+function setCurrentRole(id) {
+  document.querySelectorAll(".timeline a").forEach((link) => {
+    const current = id !== "" && link.getAttribute("href") === `#${id}`;
+    link.classList.toggle("is-current", current);
+    if (current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function updateCurrentRole() {
+  const roles = document.querySelectorAll(".role[id]");
+  const experience = document.querySelector("#experience").getBoundingClientRect();
+  const onScreen = experience.bottom > 0 && experience.top < window.innerHeight;
+
+  if (!onScreen) {
+    setCurrentRole("");
+    return;
+  }
+
+  const marker = window.innerHeight * 0.35;
+  let currentId = roles[0]?.id || "";
+
+  roles.forEach((role) => {
+    if (role.getBoundingClientRect().top <= marker) currentId = role.id;
+  });
+
+  setCurrentRole(currentId);
+}
+
+let roleFrame = 0;
+
+window.addEventListener("scroll", () => {
+  cancelAnimationFrame(roleFrame);
+  roleFrame = requestAnimationFrame(updateCurrentRole);
+}, { passive: true });
+
+window.addEventListener("load", updateCurrentRole);
+
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a[href]");
   if (!link) return;
@@ -53,6 +91,7 @@ document.addEventListener("click", (event) => {
   setMenuOpen(false);
 
   if (roleId) {
+    setCurrentRole(roleId);
     setTimelineOpen(false);
     scrollToSection(roleId);
     return;

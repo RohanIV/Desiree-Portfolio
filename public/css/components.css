@@ -432,10 +432,9 @@ body.menu-open .timeline-fab {
   position: absolute;
   top: 0.45rem;
   bottom: -1.8rem;
-  left: 0.45rem;
-  width: 1.5px;
+  left: calc(0.45rem - 1px);
+  width: 2px;
   background: var(--foreground);
-  transform: translateX(-50%);
 }
 
 .timeline-mark {
@@ -446,17 +445,22 @@ body.menu-open .timeline-fab {
   border: 1.5px solid var(--foreground);
   border-radius: 50%;
   background: var(--background);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.timeline a.is-current .timeline-mark {
+  border-color: var(--yellow);
+  background: var(--yellow);
 }
 
 .timeline-mark::after {
   content: "";
   position: absolute;
-  top: 50%;
+  top: calc(50% - 1px);
   left: 100%;
   width: 0.7rem;
-  height: 1.5px;
+  height: 2px;
   background: var(--foreground);
-  transform: translateY(-50%);
 }
 
 .timeline-copy {
@@ -480,7 +484,7 @@ body.menu-open .timeline-fab {
   right: 0;
   bottom: -0.12rem;
   left: 0;
-  height: 1.5px;
+  height: 2px;
   background: var(--yellow);
   transform: scaleX(0);
   transform-origin: right center;
