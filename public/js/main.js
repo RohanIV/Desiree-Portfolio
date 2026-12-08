@@ -53,6 +53,7 @@ document.addEventListener("click", (event) => {
   setMenuOpen(false);
 
   if (roleId) {
+    setTimelineOpen(false);
     scrollToSection(roleId);
     return;
   }
@@ -94,10 +95,38 @@ function openCurrentLocation() {
 
 window.addEventListener("load", openCurrentLocation);
 
+const timelinePanel = document.querySelector(".timeline-panel");
+const timelineFab = document.querySelector(".timeline-fab");
+const timelineLabel = timelineFab.querySelector(".visually-hidden");
+
+function setTimelineOpen(isOpen) {
+  timelinePanel.classList.toggle("is-open", isOpen);
+  timelineFab.classList.toggle("is-open", isOpen);
+  timelineFab.setAttribute("aria-expanded", String(isOpen));
+  timelineLabel.textContent = isOpen ? "Close timeline" : "Open timeline";
+  document.body.classList.toggle("timeline-open", isOpen);
+}
+
+timelineFab.addEventListener("click", () => {
+  setTimelineOpen(timelineFab.getAttribute("aria-expanded") !== "true");
+});
+
+timelinePanel.addEventListener("click", (event) => {
+  if (event.target === timelinePanel) setTimelineOpen(false);
+});
+
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+  if (event.key !== "Escape") return;
+
+  if (navToggle.getAttribute("aria-expanded") === "true") {
     setMenuOpen(false);
     navToggle.focus();
+    return;
+  }
+
+  if (timelineFab.getAttribute("aria-expanded") === "true") {
+    setTimelineOpen(false);
+    timelineFab.focus();
   }
 });
 
